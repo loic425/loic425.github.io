@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Joyeux anniversaire Elo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;600;700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, tendre et un peu malicieuse
+   IDEA une carte de vœux pliée, glissée dans une enveloppe violette, ouverte un soir étoilé
+   PICTURE l'illustration de la vallée enchantée (générée avec Ollama) en haut de la carte, un grand 39 doré
+   COLOUR nuit violette #221a44, lavande #c9b6f2, or #f6c86b, papier #fffaf3
+   TYPE Josefin Sans (capitales fines de conte) + Caveat pour la main
+   LAYOUT une carte centrée sur un ciel étoilé ; enveloppe d'abord, puis carte ; empilée sur téléphone */
+:root{color-scheme:dark;--night:#221a44;--night2:#3b2b6e;--lav:#c9b6f2;--gold:#f6c86b;--paper:#fffaf3;--ink:#2b2350;--muted:#5f5687}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(ellipse at 50% 0%,var(--night2),var(--night) 70%);color:var(--paper);font:17px/1.6 "Josefin Sans",system-ui,sans-serif;overflow-x:clip;display:grid;place-items:center;padding:24px 16px 40px;min-height:100%}
+#sky{position:fixed;inset:0;pointer-events:none;z-index:0}
+.stage{position:relative;z-index:1;width:min(560px,100%);display:grid;place-items:center}
+.env{width:min(460px,100%);aspect-ratio:3/2;position:relative;cursor:pointer;border:0;padding:0;background:none;filter:drop-shadow(0 18px 30px rgba(0,0,0,.35))}
+.env:focus-visible{outline:3px solid var(--gold);outline-offset:8px;border-radius:12px}
+.env svg{width:100%;height:100%;display:block}
+.env .flap{transform-origin:50% 0;transition:transform .6s ease}
+.env.open .flap{transform:scaleY(-1)}
+.hint{margin-top:22px;text-align:center;color:var(--lav);font-size:16px;letter-spacing:.01em}
+.hint b{color:var(--gold);font-weight:600}
+.card{display:none;width:100%;background:var(--paper);color:var(--ink);border-radius:18px;overflow:hidden;box-shadow:0 30px 60px rgba(8,4,30,.5),0 0 0 1px rgba(255,255,255,.4) inset}
+.card.show{display:block;animation:rise .9s cubic-bezier(.2,.8,.2,1)}
+@keyframes rise{from{opacity:0;transform:translateY(40px) scale(.96)}to{opacity:1;transform:none}}
+.pic{position:relative;aspect-ratio:16/11;overflow:hidden}
+.pic img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;display:block}
+.pic::after{content:"";position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(transparent,var(--paper))}
+.big{position:absolute;right:18px;bottom:6px;z-index:2;font-weight:700;font-size:clamp(84px,22vw,128px);line-height:1;color:var(--gold);text-shadow:0 2px 0 #b8862b,0 6px 18px rgba(80,50,0,.35);letter-spacing:-.03em}
+.body{padding:4px clamp(22px,6vw,44px) 34px}
+h1{margin:0;font-weight:300;font-size:clamp(28px,6vw,38px);line-height:1.08;letter-spacing:-.01em;text-wrap:balance}
+h1 strong{display:block;font-family:Caveat,cursive;font-weight:700;font-size:clamp(64px,15vw,88px);line-height:.95;color:var(--night2);margin-top:4px}
+.poem{margin:22px 0 0;padding:0;font-size:17px;line-height:1.7;color:var(--ink)}
+.poem p{margin:0 0 14px}
+.polaroid{position:relative;width:min(300px,82%);margin:26px auto 6px;padding:12px 12px 0;background:#fff;border-radius:4px;box-shadow:0 14px 30px rgba(34,26,68,.22),0 2px 6px rgba(34,26,68,.12);transform:rotate(-3deg);transition:transform .3s ease}
+.polaroid:hover{transform:rotate(-1deg) scale(1.02)}
+.polaroid img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:2px;background:#eee}
+.polaroid figcaption{font-family:Caveat,cursive;font-size:26px;line-height:1.1;color:var(--night2);text-align:center;padding:12px 6px 16px}
+.polaroid::before{content:"";position:absolute;top:-12px;left:50%;width:96px;height:26px;transform:translateX(-50%) rotate(3deg);background:rgba(246,200,107,.75);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.gift{margin-top:24px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+button.btn{font:600 16px "Josefin Sans",sans-serif;min-height:46px;padding:12px 22px;border-radius:999px;border:0;cursor:pointer;background:var(--night2);color:var(--paper);box-shadow:0 4px 0 #24184a;transition:transform .12s,box-shadow .12s}
+button.btn:hover{background:#4a3788}
+button.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #24184a}
+button.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+button.ghost{background:transparent;color:var(--night2);box-shadow:inset 0 0 0 2px var(--lav)}
+button.ghost:hover{background:#f1eaff}
+.reveal{display:none;margin-top:18px;padding:18px 20px;border-radius:14px;background:linear-gradient(135deg,#efe6ff,#fff1d8);color:var(--ink);font-size:16px}
+.reveal.show{display:block;animation:rise .6s ease}
+.reveal h2{margin:0 0 6px;font-size:22px;line-height:1.15;font-weight:600;color:var(--night2)}
+.reveal p{margin:0}
+.sign{margin-top:26px;font-family:Caveat,cursive;font-size:30px;line-height:1.1;color:var(--night2);text-align:right}
+.foot{margin-top:18px;text-align:center;font-size:13px;color:var(--lav);opacity:.85}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:5}
+@media(max-width:600px){body{place-items:start center;padding-top:20px}.poem{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.polaroid{transition:none}.card.show,.reveal.show{animation:none}.env .flap{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas>
+<canvas id="fx"></canvas>
+<main class="stage">
+  <div id="front">
+    <button class="env" id="env" aria-label="Ouvrir l'enveloppe">
+      <svg viewBox="0 0 300 200" aria-hidden="true">
+        <defs>
+          <linearGradient id="eb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8f74d6"/><stop offset="1" stop-color="#6a50b8"/></linearGradient>
+          <linearGradient id="ef" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a68ee6"/><stop offset="1" stop-color="#8268cc"/></linearGradient>
+        </defs>
+        <rect x="0" y="0" width="300" height="200" rx="10" fill="url(#eb)"/>
+        <path d="M0 200 L150 105 L300 200 Z" fill="#7a5fc6"/>
+        <path d="M0 0 L150 105 L0 200 Z" fill="#7458c0"/>
+        <path d="M300 0 L150 105 L300 200 Z" fill="#7458c0"/>
+        <g class="flap"><path d="M0 4 Q0 0 6 0 L294 0 Q300 0 300 4 L150 112 Z" fill="url(#ef)"/></g>
+        <circle cx="150" cy="108" r="20" fill="#f6c86b"/>
+        <circle cx="150" cy="108" r="15" fill="none" stroke="#c99434" stroke-width="1.5"/>
+        <text x="150" y="114" text-anchor="middle" font-family="Caveat,cursive" font-size="20" font-weight="700" fill="#7a4f10">E</text>
+        <text x="150" y="170" text-anchor="middle" font-family="Caveat,cursive" font-size="24" fill="#fffaf3">Pour Elo</text>
+      </svg>
+    </button>
+    <p class="hint">Touche l'enveloppe, <b>Elo</b>. Il y a quelque chose pour toi.</p>
+  </div>
+
+  <article class="card" id="card" aria-live="polite">
+    <div class="pic">
+      <img src="vallee.jpg" alt="Une vallée enchantée au crépuscule : maison jaune aux fenêtres allumées, tour violette, château sur une falaise, ballons et étoiles">
+      <div class="big" aria-hidden="true">39</div>
+    </div>
+    <div class="body">
+      <h1>Joyeux anniversaire <strong>Elo</strong></h1>
+      <div class="poem">
+        <p>Trente-neuf étoiles brillent sur ta vallée,<br>
+        trente-neuf raisons de t'aimer et de t'admirer.<br>
+        Cette année, la fête sera douce et sans fracas,<br>
+        une journée tranquille, tous blottis près de toi.</p>
+        <p>Plaid, chocolat chaud et pieds bien au chaud,<br>
+        une manette en main, file dans ton château.<br>
+        On reste à tes côtés, rien ne presse aujourd'hui,<br>
+        juste nous, la douceur, et ta vallée qui luit.</p>
+        <p>Que ton année soit douce, dorée, pleine de magie,<br>
+        à ton image : lumineuse, drôle et pleine de vie.</p>
+      </div>
+      <figure class="polaroid">
+        <img src="elo-chat.jpg" alt="Elo, tout sourire, la tête posée près de son chat tigré endormi" loading="lazy">
+        <figcaption>La journaliste vous a pris en photo, mère et « fils »</figcaption>
+      </figure>
+      <div class="gift">
+        <button class="btn" id="open" type="button">Ouvrir ton cadeau</button>
+        <button class="btn ghost" id="wish" type="button">Souffler les bougies</button>
+      </div>
+      <div class="reveal" id="reveal">
+        <h2>Ta vallée enchantée t'attend</h2>
+        <p>Dreamlight Valley, Cozy Edition, sur ta Switch 2. Un monde rien qu'à toi, à explorer et à imaginer à ton rythme. Le jeu est déjà sur la console, la manette est à toi, et le canapé aussi.</p>
+      </div>
+      <p class="sign">Joyeux anniversaire. On t'aime.</p>
+    </div>
+  </article>
+</main>
+<script>
+{
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sky=document.getElementById('sky'),sc=sky.getContext('2d');
+const fx=document.getElementById('fx'),fc=fx.getContext('2d');
+let W=0,H=0,stars=[],parts=[],t=0;
+let seed=39;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const size=()=>{const d=devicePixelRatio||1;W=innerWidth;H=innerHeight;for(const c of [sky,fx]){c.width=W*d;c.height=H*d;c.style.width=W+'px';c.style.height=H+'px';c.getContext('2d').setTransform(d,0,0,d,0,0)}
+  seed=39;stars=Array.from({length:Math.round(W*H/5000)},()=>({x:rnd()*W,y:rnd()*H,r:rnd()*1.4+.3,p:rnd()*6.28}));};
+addEventListener('resize',size);size();
+const drawSky=()=>{sc.clearRect(0,0,W,H);for(const s of stars){const a=.35+.45*Math.sin(t/40+s.p);sc.globalAlpha=reduce?.6:Math.max(.1,a);sc.fillStyle='#fff6dc';sc.beginPath();sc.arc(s.x,s.y,s.r,0,6.28);sc.fill()}sc.globalAlpha=1};
+const cols=['#f6c86b','#c9b6f2','#ffb3c7','#9fe3d6','#fffaf3'];
+const burst=(x,y,n=90)=>{if(reduce)return;for(let i=0;i<n;i++){const a=Math.random()*6.28,v=2+Math.random()*6;parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-3,life:90+Math.random()*50,c:cols[i%cols.length],s:Math.random()<.5?'star':'dot',r:2+Math.random()*3})}};
+const star=(x,y,r)=>{fc.beginPath();for(let i=0;i<10;i++){const rr=i%2?r*.45:r,a=i*Math.PI/5-Math.PI/2;fc.lineTo(x+Math.cos(a)*rr,y+Math.sin(a)*rr)}fc.closePath();fc.fill()};
+const loop=()=>{t++;drawSky();fc.clearRect(0,0,W,H);parts=parts.filter(p=>p.life>0);for(const p of parts){p.vy+=.12;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.life--;fc.globalAlpha=Math.min(1,p.life/40);fc.fillStyle=p.c;if(p.s==='star')star(p.x,p.y,p.r*1.6);else{fc.beginPath();fc.arc(p.x,p.y,p.r,0,6.28);fc.fill()}}fc.globalAlpha=1;requestAnimationFrame(loop)};
+loop();
+const env=document.getElementById('env'),front=document.getElementById('front'),card=document.getElementById('card');
+env.addEventListener('click',()=>{env.classList.add('open');const r=env.getBoundingClientRect();setTimeout(()=>{front.style.display='none';card.classList.add('show');burst(W/2,Math.min(H*.35,r.top+r.height/2),140);card.scrollIntoView({block:'start',behavior:reduce?'auto':'smooth'})},reduce?0:650)});
+const center=el=>{const r=el.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]};
+document.getElementById('open').addEventListener('click',e=>{const rv=document.getElementById('reveal');rv.classList.add('show');e.currentTarget.textContent='Surprise !';burst(...center(e.currentTarget),120)});
+let blown=0;document.getElementById('wish').addEventListener('click',e=>{blown++;const b=e.currentTarget;b.textContent=blown===1?'Fais un vœu…':'Encore une fois !';burst(...center(b),60);for(let i=0;i<5;i++)setTimeout(()=>burst(Math.random()*W,Math.random()*H*.6,40),i*180)});
+}
+</script>
+</body>
+</html>
